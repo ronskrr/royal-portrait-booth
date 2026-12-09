@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Royal Portrait Booth — Winter Gala Edition</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Royal Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F5EF',
+            gold: '#D4AF37',
+            darkgold: '#A67C00',
+            walnut: '#5A3E2B',
+            velvet: '#6B1E24',
+            cream: '#FFF8E8',
+            royalblack: '#232323',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            vibes: ['Great Vibes', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #F8F5EF;
+      --gold: #D4AF37;
+      --dark-gold: #A67C00;
+      --walnut: #5A3E2B;
+      --velvet: #6B1E24;
+      --cream: #FFF8E8;
+      --royal-black: #232323;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #160c09;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+    }
+
+    /* Tactile Materials & Textures */
+    .walnut-wood {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(25, 12, 6, 0.25) 0px,
+          rgba(25, 12, 6, 0.25) 2px,
+          transparent 2px,
+          transparent 9px,
+          rgba(95, 62, 38, 0.2) 9px,
+          rgba(95, 62, 38, 0.2) 14px
+        ),
+        radial-gradient(ellipse at top, #6d4b34 0%, #4b3120 55%, #2e1c11 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 224, 168, 0.22),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.75),
+        0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .marble-plinth {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.12), transparent 50%),
+        linear-gradient(135deg, #fffdf8 0%, #f3ece0 42%, #e5dac7 75%, #f8f5ef 100%);
+      box-shadow:
+        inset 0 2px 4px #ffffff,
+        inset 0 -4px 10px rgba(90, 62, 43, 0.35),
+        0 14px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .velvet-drape {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #440e13 0%,
+          #7b232a 8%,
+          #58151b 16%,
+          #892830 24%,
+          #4b1015 33%
+        );
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .gold-border-ornate {
+      border: 3px solid #D4AF37;
+      box-shadow:
+        0 0 0 2px #4d3510,
+        0 0 0 5px #A67C00,
+        0 0 24px rgba(212, 175, 55, 0.35),
+        inset 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .brass-plaque {
+      background: linear-gradient(180deg, #f3d778 0%, #d4af37 35%, #9e7508 75%, #c9a12b 100%);
+      color: #231709;
+      text-shadow: 0 1px 0 rgba(255, 248, 220, 0.65);
+      border: 2px solid #6b4e06;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.7),
+        0 6px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Gold Shimmer Button */
+    .btn-royal-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f6dc85 0%, #d4af37 45%, #9d7408 100%);
+      color: #231507;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border: 2px solid #fff0b3;
+      box-shadow:
+        0 0 0 3px #6b4c06,
+        0 10px 25px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(212, 175, 55, 0.45);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .btn-royal-gold::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerSweep 3.8s infinite ease-in-out;
+    }
+
+    .btn-royal-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 0 0 3px #8a640b,
+        0 14px 32px rgba(0, 0, 0, 0.75),
+        0 0 38px rgba(212, 175, 55, 0.8);
+    }
+
+    .btn-royal-gold:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-velvet {
+      background: linear-gradient(180deg, #87262e 0%, #6B1E24 55%, #461115 100%);
+      color: #FFF8E8;
+      font-family: 'Cinzel', serif;
+      border: 1.5px solid #D4AF37;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.55),
+        inset 0 1px 2px rgba(255, 215, 130, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .btn-velvet:hover {
+      background: linear-gradient(180deg, #9d2d37 0%, #7d232a 55%, #541419 100%);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), 0 8px 20px rgba(0, 0, 0, 0.65);
+      transform: translateY(-1px);
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -75%; }
+      100% { left: 145%; }
+    }
+
+    /* Opening Velvet Curtains */
+    .curtain-panel {
+      transition: transform 2.4s cubic-bezier(0.65, 0, 0.25, 1);
+      will-change: transform;
+    }
+    .curtains-open .curtain-left {
+      transform: translateX(-102%);
+    }
+    .curtains-open .curtain-right {
+      transform: translateX(102%);
+    }
+
+    /* Crown Gentle Float & Glow */
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.5)); }
+      50% { transform: translateY(-4px) scale(1.03); filter: drop-shadow(0 8px 18px rgba(255, 223, 107, 0.85)); }
+    }
+    .animate-crown {
+      animation: crownFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Candle Flicker */
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 0.92; transform: scale(1) rotate(-1deg); }
+      25% { opacity: 1; transform: scale(1.05, 0.96) rotate(1.5deg); }
+      50% { opacity: 0.84; transform: scale(0.96, 1.04) rotate(-0.5deg); }
+      75% { opacity: 0.98; transform: scale(1.03, 0.98) rotate(1deg); }
+    }
+    .candle-flame {
+      animation: candleFlicker 2.2s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    /* Camera Shake & Flash */
+    @keyframes cameraShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-5px, 3px) rotate(-0.8deg); }
+      40% { transform: translate(5px, -3px) rotate(0.8deg); }
+      60% { transform: translate(-3px, -2px) rotate(-0.4deg); }
+      80% { transform: translate(3px, 2px) rotate(0.4deg); }
+    }
+    .shake-effect {
+      animation: cameraShake 0.35s ease-out;
+    }
+
+    /* Page Step Smooth Fade */
+    .step-section {
+      animation: royalFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes royalFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Vintage Camera Lens Glass */
+    .camera-lens-glass {
+      background: radial-gradient(circle at 35% 35%, #557089 0%, #1c2938 35%, #090d12 72%, #1e2833 100%);
+      box-shadow:
+        inset 0 0 18px rgba(135, 206, 250, 0.35),
+        0 0 0 5px #8a640b,
+        0 0 0 9px #232323,
+        0 10px 25px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Printer Slot Eject Animation */
+    @keyframes ejectStrip {
+      0% { transform: translateY(-88%); }
+      100% { transform: translateY(0%); }
+    }
+    .printing-strip-eject {
+      animation: ejectStrip 3.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1d100a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A67C00;
+      border-radius: 4px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printArea, #printArea * {
+        visibility: visible !important;
+      }
+      #printArea {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        max-height: 96vh !important;
+        width: auto !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-gold selection:text-royalblack">
+
+  <!-- Ambient Palace Hallway Background Canvas (Light Rays, Dust Motes, Winter Snow, Sparkles) -->
+  <canvas id="palaceBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Architectural Palace Hallway Vignette & Arches Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Warm Chandelier Radial Glow -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full opacity-35"
+         style="background: radial-gradient(circle, rgba(255,225,140,0.55) 0%, rgba(212,175,55,0.18) 45%, transparent 75%);"></div>
+    <!-- Palace Arch Pillars Silhouette -->
+    <div class="hidden lg:block absolute inset-y-0 left-6 w-24 opacity-25 border-x border-gold/40"
+         style="background: linear-gradient(90deg, #1a0d08, #3b2416, #1a0d08);"></div>
+    <div class="hidden lg:block absolute inset-y-0 right-6 w-24 opacity-25 border-x border-gold/40"
+         style="background: linear-gradient(90deg, #1a0d08, #3b2416, #1a0d08);"></div>
+    <!-- Deep Royal Vignette -->
+    <div class="absolute inset-0" style="background: radial-gradient(circle at center, transparent 42%, rgba(10, 4, 2, 0.85) 100%);"></div>
+  </div>
+
+  <!-- Camera Flash Overlay -->
+  <div id="flashOverlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-50 transition-opacity duration-300"></div>
+
+  <!-- OPENING LUXURY VELVET CURTAINS -->
+  <div id="curtainOverlay" class="fixed inset-0 z-40 flex overflow-hidden">
+    <!-- Left Velvet Curtain -->
+    <div class="curtain-panel curtain-left relative w-1/2 h-full velvet-drape border-r-4 border-gold flex items-center justify-end">
+      <!-- Gold Braided Rope & Tassel -->
+      <div class="hidden sm:flex flex-col items-center mr-6 opacity-90">
+        <div class="w-1 h-48 bg-gradient-to-b from-gold to-darkgold"></div>
+        <div class="w-6 h-6 rounded-full bg-gold border border-amber-900 shadow-lg"></div>
+        <div class="w-8 h-16 rounded-b-xl bg-gradient-to-b from-gold via-amber-500 to-darkgold shadow-xl"></div>
+      </div>
+    </div>
+
+    <!-- Right Velvet Curtain -->
+    <div class="curtain-panel curtain-right relative w-1/2 h-full velvet-drape border-l-4 border-gold flex items-center justify-start">
+      <div class="hidden sm:flex flex-col items-center ml-6 opacity-90">
+        <div class="w-1 h-48 bg-gradient-to-b from-gold to-darkgold"></div>
+        <div class="w-6 h-6 rounded-full bg-gold border border-amber-900 shadow-lg"></div>
+        <div class="w-8 h-16 rounded-b-xl bg-gradient-to-b from-gold via-amber-500 to-darkgold shadow-xl"></div>
+      </div>
+    </div>
+
+    <!-- Center Royal Seal Crest Before Opening -->
+    <div id="curtainCenterCrest" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto px-4 text-center transition-opacity duration-700">
+      <div class="walnut-wood gold-border-ornate rounded-2xl p-6 sm:p-8 max-w-md w-full backdrop-blur-sm">
+        <div class="text-gold text-4xl sm:text-5xl mb-2 animate-crown">👑</div>
+        <p class="font-cinzel text-xs sm:text-sm tracking-[0.3em] text-gold uppercase mb-1">Imperial Winter Gala • 2026</p>
+        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream tracking-wider mb-3">The Grand Ballroom</h2>
+        <p class="font-cormorant italic text-base sm:text-lg text-ivory/90 mb-6">
+          “Step beyond the velvet drapes into an evening of timeless elegance and royal portraiture.”
+        </p>
+        <button id="enterPalaceBtn" class="btn-royal-gold px-8 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+          ✨ Enter The Palace
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP PALACE HEADER BAR -->
+  <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
+    <!-- Left: Live Vintage Palace Pocket-Watch Clock -->
+    <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-royalblack/75 border border-gold/50 shadow-lg backdrop-blur-sm">
+      <div class="w-9 h-9 rounded-full border-2 border-gold bg-cream flex items-center justify-center shadow-inner relative">
+        <span class="font-cinzel text-[10px] font-bold text-royalblack">XII</span>
+        <div id="clockHandHour" class="absolute w-0.5 h-2.5 bg-royalblack origin-bottom bottom-1/2 left-1/2 -translate-x-1/2"></div>
+        <div id="clockHandMin" class="absolute w-0.5 h-3.5 bg-velvet origin-bottom bottom-1/2 left-1/2 -translate-x-1/2"></div>
+      </div>
+      <div>
+        <div class="text-[10px] font-cinzel uppercase tracking-widest text-gold">Palace Time</div>
+        <div id="liveClockText" class="font-playfair text-sm sm:text-base font-semibold text-cream tracking-wide">11:20:00 PM</div>
+      </div>
+    </div>
+
+    <!-- Center: Mini Crest Title -->
+    <button id="headerHomeBtn" class="hidden md:flex items-center gap-2 cursor-pointer group">
+      <span class="text-gold text-xl group-hover:scale-110 transition-transform">👑</span>
+      <span class="font-cinzel text-sm tracking-[0.25em] text-cream/90 group-hover:text-gold transition-colors">THE ROYAL PORTRAIT BOOTH</span>
+    </button>
+
+    <!-- Right: Classical Waltz Music Toggle -->
+    <div class="flex items-center gap-2">
+      <button id="musicToggleBtn" class="btn-velvet px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+        <span id="musicIcon">🔊</span>
+        <span id="musicLabel">Music ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE STAGE -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 flex flex-col items-center justify-center">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 0: HOME PAGE — VINTAGE EUROPEAN ROYAL PORTRAIT BOOTH -->
+    <!-- ========================================================= -->
+    <section id="viewHome" class="step-section w-full flex flex-col items-center">
+      <!-- Grand Wooden & Gold Portrait Machine -->
+      <div class="relative w-full max-w-2xl">
+        <!-- Candlelight Sconces Flanking the Booth -->
+        <div class="hidden sm:flex flex-col items-center absolute -left-14 top-28 z-10">
+          <div class="w-3 h-5 rounded-full bg-gradient-to-t from-amber-500 via-yellow-200 to-white blur-[0.5px] candle-flame shadow-[0_0_20px_#ffbe3b]"></div>
+          <div class="w-2.5 h-10 bg-cream rounded-t-sm shadow"></div>
+          <div class="w-7 h-3 bg-gold rounded-full border border-amber-900"></div>
+        </div>
+        <div class="hidden sm:flex flex-col items-center absolute -right-14 top-28 z-10">
+          <div class="w-3 h-5 rounded-full bg-gradient-to-t from-amber-500 via-yellow-200 to-white blur-[0.5px] candle-flame shadow-[0_0_20px_#ffbe3b]"></div>
+          <div class="w-2.5 h-10 bg-cream rounded-t-sm shadow"></div>
+          <div class="w-7 h-3 bg-gold rounded-full border border-amber-900"></div>
+        </div>
+
+        <!-- Crown Arch Pediment Top -->
+        <div class="mx-auto w-11/12 walnut-wood rounded-t-[3rem] border-t-4 border-x-4 border-gold pt-5 pb-4 px-4 text-center relative shadow-2xl">
+          <!-- Royal Crown Emblem -->
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-royalblack/80 border-2 border-gold mb-2 animate-crown">
+            <svg class="w-10 h-10 text-gold" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M8 46L4 20l14 10 14-18 14 18 14-10-4 26H8zm2 4h44v6H10v-6z"/>
+              <circle cx="32" cy="9" r="3"/>
+              <circle cx="4" cy="17" r="2.5"/>
+              <circle cx="60" cy="17" r="2.5"/>
+            </svg>
+          </div>
+
+          <!-- Top Engraved Sign -->
+          <div class="brass-plaque rounded-xl py-2.5 px-4 sm:px-8 mx-auto max-w-lg">
+            <h1 class="font-cinzel text-lg sm:text-2xl md:text-3xl font-extrabold tracking-[0.14em] leading-tight">
+              THE ROYAL PORTRAIT BOOTH
+            </h1>
+          </div>
+          <p class="font-cormorant italic text-lg sm:text-xl text-cream/95 mt-2 tracking-wide">
+            “Capture a timeless royal memory.”
+          </p>
+        </div>
+
+        <!-- Booth Main Walnut Cabinet Body -->
+        <div class="walnut-wood border-x-4 border-gold p-4 sm:p-7 relative">
+          <!-- Inner Gilded Alcove -->
+          <div class="rounded-2xl border-2 border-gold/80 bg-gradient-to-b from-[#23120d] via-[#1a0d09] to-[#29150e] p-4 sm:p-6 shadow-inner relative overflow-hidden">
+
+            <!-- Decorative Top Scalloped Velvet Valance -->
+            <div class="w-full h-6 velvet-drape rounded-b-xl border-b-2 border-gold/70 mb-5 opacity-95"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- Left Velvet Curtain Swag -->
+              <div class="hidden sm:block sm:col-span-3 h-56 velvet-drape rounded-r-[3rem] rounded-tl-xl border-r-2 border-gold/80 relative shadow-2xl">
+                <div class="absolute bottom-6 right-2 w-4 h-4 rounded-full bg-gold shadow"></div>
+              </div>
+
+              <!-- Center Vintage Brass Lens & Portrait Window -->
+              <div class="sm:col-span-6 flex flex-col items-center justify-center text-center">
+                <!-- Antique Brass Lens Housing -->
+                <div class="relative mb-4">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-gold via-amber-600 to-darkgold p-2 shadow-2xl flex items-center justify-center">
+                    <div class="w-full h-full rounded-full camera-lens-glass flex items-center justify-center relative overflow-hidden">
+                      <!-- Lens Reflection Glint -->
+                      <div class="absolute top-3 left-4 w-5 h-3 rounded-full bg-white/30 rotate-[-30deg]"></div>
+                      <div class="w-8 h-8 rounded-full border border-gold/40"></div>
+                    </div>
+                  </div>
+                  <div class="mt-1.5 font-cinzel text-[10px] tracking-[0.25em] text-gold uppercase">Imperial Optique • N° 1894</div>
+                </div>
+
+                <!-- Decorative Brass Rivets & Start Callout -->
+                <p class="font-cormorant text-base sm:text-lg text-ivory/90 mb-5 leading-relaxed">
+                  Step before the gilded lens for your official <span class="text-gold font-semibold">Winter Gala</span> keepsake portrait strip.
+                </p>
+
+                <!-- Large Gold Shimmer START Button -->
+                <button id="startBoothBtn" class="btn-royal-gold px-10 py-4 rounded-2xl text-base sm:text-lg tracking-[0.2em] cursor-pointer flex items-center gap-3">
+                  <span>✨ START</span>
+                </button>
+              </div>
+
+              <!-- Right Velvet Curtain Swag -->
+              <div class="hidden sm:block sm:col-span-3 h-56 velvet-drape rounded-l-[3rem] rounded-tr-xl border-l-2 border-gold/80 relative shadow-2xl">
+                <div class="absolute bottom-6 left-2 w-4 h-4 rounded-full bg-gold shadow"></div>
+              </div>
+            </div>
+
+            <!-- Decorative Brass Control Knobs Row -->
+            <div class="mt-6 pt-4 border-t border-gold/30 flex items-center justify-center gap-6">
+              <div class="flex items-center gap-2 text-xs font-cinzel text-gold/80">
+                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-gold to-darkgold border border-amber-950 shadow"></span>
+                <span>4 or 8 Poses</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-cinzel text-gold/80">
+                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-gold to-darkgold border border-amber-950 shadow"></span>
+                <span>5 Royal Frames</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-cinzel text-gold/80">
+                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-gold to-darkgold border border-amber-950 shadow"></span>
+                <span>Print & Video</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carved Cream Marble Pedestal Base -->
+        <div class="mx-auto w-[103%] -ml-[1.5%] marble-plinth rounded-b-2xl border-t-4 border-gold py-3 px-6 text-center">
+          <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.28em] text-walnut uppercase">
+            ✦ Royal Palace Conservatory • Gear Night 2026 ✦
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 1: SELECT LAYOUT (4 PHOTOS OR 8 PHOTOS)              -->
+    <!-- ========================================================= -->
+    <section id="viewStep1" class="hidden step-section w-full max-w-3xl">
+      <div class="walnut-wood gold-border-ornate rounded-3xl p-6 sm:p-9 text-center">
+        <div class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase mb-1">Step I of IV</div>
+        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mb-2">Select Portrait Layout</h2>
+        <p class="font-cormorant italic text-lg text-ivory/85 mb-7">
+          Choose the arrangement for your royal keepsake card.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <!-- Option A: 4 Photos -->
+          <div data-layout="4" class="layout-card group cursor-pointer rounded-2xl p-5 bg-royalblack/70 border-2 border-gold/40 hover:border-gold transition-all duration-300 flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-3">
+              <span class="font-cinzel text-xs tracking-widest text-gold uppercase">Classic Strip</span>
+              <span class="layout-check w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs text-royalblack font-bold">✓</span>
+            </div>
+
+            <!-- Visual Miniature Preview: 4 Vertical Frames -->
+            <div class="w-24 bg-cream rounded-lg p-2 border-2 border-gold shadow-xl mb-4 group-hover:scale-105 transition-transform">
+              <div class="space-y-1.5">
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[9px] text-walnut font-cinzel">I</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[9px] text-walnut font-cinzel">II</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[9px] text-walnut font-cinzel">III</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[9px] text-walnut font-cinzel">IV</div>
+              </div>
+              <div class="mt-1.5 text-[7px] font-cinzel text-walnut font-bold">GEAR NIGHT</div>
+            </div>
+
+            <h3 class="font-cinzel text-xl font-bold text-cream">4 Photos</h3>
+            <p class="font-cormorant text-base text-ivory/80 mt-1">Traditional royal bookmark portrait strip</p>
+          </div>
+
+          <!-- Option B: 8 Photos -->
+          <div data-layout="8" class="layout-card group cursor-pointer rounded-2xl p-5 bg-royalblack/70 border-2 border-gold/40 hover:border-gold transition-all duration-300 flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-3">
+              <span class="font-cinzel text-xs tracking-widest text-gold uppercase">Grand Gala Sheet</span>
+              <span class="layout-check w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs text-royalblack font-bold"></span>
+            </div>
+
+            <!-- Visual Miniature Preview: 8 Grid Frames -->
+            <div class="w-36 bg-cream rounded-lg p-2 border-2 border-gold shadow-xl mb-4 group-hover:scale-105 transition-transform">
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">I</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">II</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">III</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">IV</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">V</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">VI</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">VII</div>
+                <div class="h-8 bg-walnut/25 border border-gold/60 rounded-sm flex items-center justify-center text-[8px] text-walnut font-cinzel">VIII</div>
+              </div>
+              <div class="mt-1.5 text-[7px] font-cinzel text-walnut font-bold">GEAR NIGHT 2026</div>
+            </div>
+
+            <h3 class="font-cinzel text-xl font-bold text-cream">8 Photos</h3>
+            <p class="font-cormorant text-base text-ivory/80 mt-1">Opulent double-column palace collector card</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button id="backToHomeBtn" class="btn-velvet px-6 py-3 rounded-xl text-sm cursor-pointer">
+            ← Return to Booth
+          </button>
+          <button id="proceedToCameraBtn" class="btn-royal-gold px-8 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+            Enter Royal Studio →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 2: ROYAL CAMERA STUDIO                               -->
+    <!-- ========================================================= -->
+    <section id="viewStep2" class="hidden step-section w-full max-w-3xl">
+      <div id="cameraCabinet" class="walnut-wood gold-border-ornate rounded-3xl p-4 sm:p-7 text-center">
+        <!-- Top Status Bar: Progress & Switch Camera -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="px-4 py-1.5 rounded-full bg-royalblack/80 border border-gold/60 font-cinzel text-xs sm:text-sm text-gold tracking-wider">
+            <span id="photoProgressText">Photo 1 / 4</span>
+          </div>
+
+          <div class="font-cinzel text-xs tracking-[0.25em] text-cream/90 uppercase">
+            Royal Portrait Studio
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="switchCameraBtn" class="btn-velvet px-3 py-1.5 rounded-lg text-xs cursor-pointer" title="Switch Front/Back Camera">
+              🔄 Switch Lens
+            </button>
+          </div>
+        </div>
+
+        <!-- Antique Gold Ornate Mirror Frame Around Live Camera -->
+        <div class="relative mx-auto max-w-xl rounded-2xl p-2.5 sm:p-3.5 bg-gradient-to-b from-gold via-amber-500 to-darkgold shadow-[0_12px_40px_rgba(0,0,0,0.85)]">
+          <!-- Corner Filigree Ornaments -->
+          <div class="absolute -top-2 -left-2 text-2xl text-gold drop-shadow">⚜️</div>
+          <div class="absolute -top-2 -right-2 text-2xl text-gold drop-shadow">⚜️</div>
+          <div class="absolute -bottom-2 -left-2 text-2xl text-gold drop-shadow">⚜️</div>
+          <div class="absolute -bottom-2 -right-2 text-2xl text-gold drop-shadow">⚜️</div>
+
+          <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-royalblack border-2 border-amber-950">
+            <!-- Live WebRTC Video Feed -->
+            <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+
+            <!-- Fallback Royal Portrait Simulator Canvas (Shown if no camera is available) -->
+            <canvas id="simulatorCanvas" class="hidden w-full h-full object-cover"></canvas>
+
+            <!-- Subtle Warm Palace Lighting Vignette on Preview -->
+            <div class="absolute inset-0 pointer-events-none"
+                 style="box-shadow: inset 0 0 55px rgba(35, 15, 5, 0.65); background: radial-gradient(circle, transparent 58%, rgba(212,175,55,0.14) 100%);"></div>
+
+            <!-- Royal Countdown Overlay (3 - 2 - 1) -->
+            <div id="countdownOverlay" class="hidden absolute inset-0 bg-royalblack/45 backdrop-blur-[2px] flex flex-col items-center justify-center">
+              <div class="font-cinzel text-xs sm:text-sm tracking-[0.35em] text-gold uppercase mb-2">Royal Countdown</div>
+              <div id="countdownNumber" class="font-cinzel text-7xl sm:text-8xl font-extrabold text-cream drop-shadow-[0_0_25px_rgba(212,175,55,0.95)]">
+                3
+              </div>
+            </div>
+
+            <!-- Camera Fallback Notice Banner -->
+            <div id="cameraFallbackBanner" class="hidden absolute bottom-2 left-2 right-2 bg-royalblack/85 border border-gold/60 rounded-lg px-3 py-1.5 text-xs text-cream flex items-center justify-between gap-2">
+              <span>🎭 Palace Studio Simulator Active (No webcam detected)</span>
+              <label class="underline text-gold cursor-pointer font-semibold">
+                Upload Photo
+                <input id="fallbackUploadInput" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rotating Royal Etiquette Tip -->
+        <div class="mt-4 py-2.5 px-5 rounded-xl bg-royalblack/70 border border-gold/40 inline-block max-w-lg">
+          <p id="royalTipText" class="font-cormorant italic text-lg sm:text-xl text-cream">
+            ✨ Smile like royalty.
+          </p>
+        </div>
+
+        <!-- Thumbnail Strip of Shots Taken So Far -->
+        <div id="liveThumbnailsRow" class="mt-4 flex flex-wrap items-center justify-center gap-2 min-h-[48px]"></div>
+
+        <!-- Camera Action Controls -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-4">
+          <button id="backToStep1Btn" class="btn-velvet px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            ← Change Layout
+          </button>
+          <button id="beginCaptureBtn" class="btn-royal-gold px-8 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+            📸 Begin Royal Session
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 3: CUSTOMIZE PHOTO STRIP (COLOR / B&W, FRAMES, SIGN) -->
+    <!-- ========================================================= -->
+    <section id="viewStep3" class="hidden step-section w-full max-w-5xl">
+      <div class="walnut-wood gold-border-ornate rounded-3xl p-5 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase mb-1">Step III of IV</div>
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream">Gild & Sign Your Portrait Strip</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Left: Live Interactive Photo Strip Canvas Preview -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center bg-royalblack/65 rounded-2xl p-5 border border-gold/40">
+            <canvas id="stripPreviewCanvas" class="max-w-full h-auto rounded-lg shadow-[0_18px_45px_rgba(0,0,0,0.85)] transition-all duration-300"></canvas>
+          </div>
+
+          <!-- Right: Atelier Customization Controls -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Color vs Black & White Toggle -->
+            <div class="bg-royalblack/70 rounded-2xl p-4 border border-gold/40">
+              <label class="block font-cinzel text-xs tracking-[0.2em] text-gold uppercase mb-3">
+                Photographic Tone
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <button data-tone="color" class="tone-btn py-3 px-4 rounded-xl font-cinzel text-sm border-2 border-gold bg-gold/20 text-cream cursor-pointer transition-all">
+                  ● Royal Color
+                </button>
+                <button data-tone="bw" class="tone-btn py-3 px-4 rounded-xl font-cinzel text-sm border border-gold/40 bg-royalblack/60 text-cream/80 cursor-pointer transition-all">
+                  ● Black & White
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 Royal Frame Themes -->
+            <div class="bg-royalblack/70 rounded-2xl p-4 border border-gold/40">
+              <label class="block font-cinzel text-xs tracking-[0.2em] text-gold uppercase mb-3">
+                Select Ornate Frame Style
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button data-frame="royal-gold" class="frame-btn text-left px-4 py-2.5 rounded-xl border-2 border-gold bg-gold/20 font-cinzel text-xs sm:text-sm text-cream cursor-pointer transition-all">
+                  👑 Royal Gold
+                </button>
+                <button data-frame="victorian" class="frame-btn text-left px-4 py-2.5 rounded-xl border border-gold/40 bg-royalblack/60 font-cinzel text-xs sm:text-sm text-cream/85 cursor-pointer transition-all">
+                  🏰 Victorian
+                </button>
+                <button data-frame="baroque" class="frame-btn text-left px-4 py-2.5 rounded-xl border border-gold/40 bg-royalblack/60 font-cinzel text-xs sm:text-sm text-cream/85 cursor-pointer transition-all">
+                  🌹 Baroque
+                </button>
+                <button data-frame="winter-palace" class="frame-btn text-left px-4 py-2.5 rounded-xl border border-gold/40 bg-royalblack/60 font-cinzel text-xs sm:text-sm text-cream/85 cursor-pointer transition-all">
+                  ❄ Winter Palace
+                </button>
+                <button data-frame="gear-night" class="frame-btn sm:col-span-2 text-left px-4 py-2.5 rounded-xl border border-gold/40 bg-royalblack/60 font-cinzel text-xs sm:text-sm text-cream/85 cursor-pointer transition-all">
+                  ⚙ Gear Night Special
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Calligraphy Signature Input -->
+            <div class="bg-royalblack/70 rounded-2xl p-4 border border-gold/40">
+              <label for="signatureInput" class="block font-cinzel text-xs tracking-[0.2em] text-gold uppercase mb-2">
+                Your Royal Signature (Optional)
+              </label>
+              <input
+                id="signatureInput"
+                type="text"
+                maxlength="28"
+                placeholder="Sign your name in gold calligraphy..."
+                class="w-full px-4 py-2.5 rounded-xl bg-cream text-royalblack font-vibes text-2xl border-2 border-gold focus:outline-none focus:ring-2 focus:ring-gold"
+              />
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button id="retakeFromStep3Btn" class="btn-velvet px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+                🔄 Retake Photos
+              </button>
+              <button id="finalizePortraitBtn" class="btn-royal-gold px-7 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+                ✨ Complete Portrait →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 4: FINAL RESULT, PRINT, PNG & VIDEO EXPORT           -->
+    <!-- ========================================================= -->
+    <section id="viewStep4" class="hidden step-section w-full max-w-4xl">
+      <div class="walnut-wood gold-border-ornate rounded-3xl p-5 sm:p-8 text-center">
+        <div class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase mb-1">Step IV of IV</div>
+        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mb-2">Your Royal Keepsake Portrait</h2>
+        <p class="font-cormorant italic text-lg text-ivory/85 mb-6">
+          Preserve your memory in print, high-resolution portrait, or cinematic ballroom reel.
+        </p>
+
+        <!-- Realistic Vintage Brass & Walnut Printer Slot Animation Container -->
+        <div id="printerAnimationBox" class="hidden max-w-md mx-auto mb-6">
+          <div class="walnut-wood border-2 border-gold rounded-t-2xl p-3 shadow-2xl">
+            <div class="brass-plaque rounded-lg py-1 px-4 text-xs font-cinzel font-bold tracking-widest">
+              ROYAL ARCHIVAL PRESS • PRINTING...
+            </div>
+            <div class="mt-2 h-3 bg-black rounded-full border border-gold/60 shadow-inner"></div>
+          </div>
+          <div class="overflow-hidden pt-1 pb-4 px-6 bg-royalblack/40 rounded-b-2xl border-x border-b border-gold/30 flex justify-center">
+            <img id="printerEjectImg" alt="Printing Royal Strip" class="w-48 rounded shadow-2xl printing-strip-eject" />
+          </div>
+        </div>
+
+        <!-- Video Rendering Progress Indicator -->
+        <div id="videoRenderStatus" class="hidden max-w-md mx-auto mb-5 px-4 py-3 rounded-xl bg-royalblack/85 border border-gold text-cream text-sm font-cinzel">
+          🎥 Crafting your cinematic ballroom film... <span id="videoProgressPct">0%</span>
+        </div>
+
+        <!-- Large Framed Final Result Preview -->
+        <div id="printArea" class="inline-block p-3 sm:p-4 rounded-2xl bg-gradient-to-b from-gold/30 via-royalblack/80 to-gold/30 border-2 border-gold shadow-2xl mb-7">
+          <img id="finalResultImage" alt="Final Royal Portrait Strip" class="max-h-[58vh] w-auto mx-auto rounded-lg shadow-2xl" />
+        </div>
+
+        <!-- Action Buttons Row -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button id="printPhotoBtn" class="btn-royal-gold px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            🖨 Print Photo
+          </button>
+          <button id="downloadPngBtn" class="btn-royal-gold px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            ⬇ Download Photo
+          </button>
+          <button id="downloadVideoBtn" class="btn-royal-gold px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            🎥 Download Video
+          </button>
+          <button id="retakeFinalBtn" class="btn-velvet px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            🔄 Retake
+          </button>
+          <button id="startAgainBtn" class="btn-velvet px-5 py-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+            🏠 Start Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ENDING SCREEN: REGAL FAREWELL                             -->
+    <!-- ========================================================= -->
+    <section id="viewEnding" class="hidden step-section w-full max-w-2xl">
+      <div class="walnut-wood gold-border-ornate rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <div class="text-5xl mb-4 animate-crown">👑</div>
+        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold leading-snug mb-4">
+          ✨ Thank You For Visiting The Royal Portrait Booth ✨
+        </h2>
+        <p class="font-cormorant italic text-xl sm:text-2xl text-cream/95 mb-8">
+          “We hope this memory stays with you forever.”
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button id="backToResultBtn" class="btn-velvet px-6 py-3 rounded-xl text-sm cursor-pointer">
+            ← View Portrait Again
+          </button>
+          <button id="takeAnotherPortraitBtn" class="btn-royal-gold px-8 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+            ✨ Take Another Portrait
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center py-3 px-4 text-xs font-cinzel tracking-[0.2em] text-gold/75">
+    ⚙ Gear Night 2026 • Imperial Winter Gala Edition ✨
+  </footer>
+
+  <!-- Offscreen High-Resolution Master Canvas for Strip & Video Generation -->
+  <canvas id="masterStripCanvas" class="hidden"></canvas>
+  <canvas id="videoExportCanvas" width="720" height="1280" class="hidden"></canvas>
+
+  <script>
+    /**
+     * ============================================================================
+     * THE ROYAL PORTRAIT BOOTH — COMPLETE APPLICATION ENGINE
+     * ============================================================================
+     */
+
+    // ---------------------------------------------------------------------------
+    // 1. PERSISTENT STATE & LOCALSTORAGE PREFERENCES
+    // ---------------------------------------------------------------------------
+    const STORAGE_KEY = 'royal_portrait_booth_prefs_v1';
+    const defaultPrefs = {
+      layout: 4,
+      tone: 'color',
+      frame: 'royal-gold',
+      signature: '',
+      musicEnabled: true,
+    };
+
+    let prefs = { ...defaultPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') {
+        prefs = { ...defaultPrefs, ...saved };
+      }
+    } catch (e) {
+      console.warn('LocalStorage unavailable, using defaults.');
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+      } catch (e) {}
+    }
+
+    // Runtime session state
+    const state = {
+      currentStep: 'home',
+      photos: [], // Array of HTMLImageElement or HTMLCanvasElement
+      mediaStream: null,
+      facingMode: 'user',
+      usingSimulator: false,
+      simulatorAnimId: null,
+      isCapturing: false,
+      tipInterval: null,
+      videoRecording: false,
+    };
+
+    const ROYAL_TIPS = [
+      '✨ Smile like royalty.',
+      '👑 Lift your chin.',
+      '🎩 Hold your pose.',
+      '💛 Laugh naturally.',
+      '📸 Stay still for the perfect portrait.',
+      '🌹 Elegance is timeless.',
+      '🕯️ Soften your gaze toward the candlelit lens.',
+    ];
+
+    // ---------------------------------------------------------------------------
+    // 2. PROCEDURAL WEB AUDIO ENGINE (CLASSICAL WALTZ + ROYAL SOUND EFFECTS)
+    // ---------------------------------------------------------------------------
+    class RoyalAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.musicPlaying = false;
+        this.waltzTimer = null;
+        this.beatIndex = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      // Soft 3/4 Royal Christmas Waltz (Piano + Harp Harmonics)
+      startWaltz() {
+        this.init();
+        if (!this.ctx || this.musicPlaying) return;
+        this.musicPlaying = true;
+
+        // Graceful Waltz Chord & Melody Progression in D Major / B Minor
+        const waltzMeasures = [
+          // [BassFreq, ChordFreq1, ChordFreq2, MelodyFreq]
+          [146.83, 293.66, 369.99, 587.33], // D major
+          [146.83, 293.66, 369.99, 659.25],
+          [146.83, 293.66, 369.99, 739.99],
+          [110.00, 277.18, 329.63, 659.25], // A major
+          [110.00, 277.18, 329.63, 587.33],
+          [110.00, 277.18, 329.63, 493.88],
+          [123.47, 293.66, 369.99, 587.33], // B minor
+          [123.47, 293.66, 369.99, 493.88],
+          [123.47, 293.66, 369.99, 440.00],
+          [98.00,  246.94, 293.66, 493.88], // G major
+          [110.00, 277.18, 329.63, 554.37], // A7
+          [146.83, 293.66, 369.99, 587.33], // D major
+        ];
+
+        const playBeat = () => {
+          if (!this.musicPlaying || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const measure = waltzMeasures[Math.floor(this.beatIndex / 3) % waltzMeasures.length];
+          const beatInBar = this.beatIndex % 3;
+
+          if (beatInBar === 0) {
+            // Beat 1: Warm Harp/Cello Bass + Melody Note
+            this.playBellTone(measure[0], now, 1.3, 0.045);
+            this.playBellTone(measure[3], now, 1.1, 0.04);
+          } else {
+            // Beats 2 & 3: Gentle Waltz Accompaniment Chords
+            this.playBellTone(measure[1], now, 0.65, 0.022);
+            this.playBellTone(measure[2], now, 0.65, 0.022);
+            if (beatInBar === 2) {
+              this.playBellTone(measure[3] * 0.5, now, 0.7, 0.018);
+            }
+          }
+
+          this.beatIndex++;
+          this.waltzTimer = setTimeout(playBeat, 520); // ~115 BPM graceful waltz
+        };
+
+        playBeat();
+      }
+
+      stopWaltz() {
+        this.musicPlaying = false;
+        if (this.waltzTimer) {
+          clearTimeout(this.waltzTimer);
+          this.waltzTimer = null;
+        }
+      }
+
+      playBellTone(freq, startTime, duration, volume) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      // Antique Brass Button Click
+      playClick() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        this.playBellTone(880, now, 0.08, 0.05);
+        this.playBellTone(1320, now + 0.02, 0.09, 0.035);
+      }
+
+      // Velvet Curtain Swish
+      playCurtainSwish() {
+        this.init();
+        if (!this.ctx) return;
+        const bufferSize = this.ctx.sampleRate * 1.4;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(320, this.ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(750, this.ctx.currentTime + 1.2);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 1.4);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+
+      // Mechanical Vintage Camera Shutter + Flash Pop
+      playShutter() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Mechanical click 1
+        this.playBellTone(180, now, 0.06, 0.14);
+        this.playBellTone(1450, now, 0.05, 0.08);
+        // Mechanical click 2 (shutter curtain return)
+        this.playBellTone(220, now + 0.09, 0.07, 0.12);
+        this.playBellTone(1100, now + 0.09, 0.06, 0.07);
+      }
+
+      // Gold Sparkle Chime
+      playSparkle() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+        notes.forEach((n, idx) => {
+          this.playBellTone(n, now + idx * 0.06, 0.45, 0.045);
+        });
+      }
+
+      // Paper Printing Feed Sound
+      playPaperPrint() {
+        this.init();
+        if (!this.ctx) return;
+        const duration = 2.6;
+        const bufferSize = this.ctx.sampleRate * duration;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.25;
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 480;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.04, this.ctx.currentTime + duration - 0.3);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+    }
+
+    const audio = new RoyalAudioEngine();
+
+    // ---------------------------------------------------------------------------
+    // 3. AMBIENT PALACE PARTICLE SYSTEM (GOLDEN DUST, SNOW, LIGHT RAYS, SPARKLES)
+    // ---------------------------------------------------------------------------
+    function initPalaceAtmosphere() {
+      const canvas = document.getElementById('palaceBgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const totalParticles = 75;
+
+      for (let i = 0; i < totalParticles; i++) {
+        const isSnow = i % 3 === 0;
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: isSnow ? Math.random() * 2.2 + 0.8 : Math.random() * 2.4 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: isSnow ? Math.random() * 0.55 + 0.25 : -(Math.random() * 0.25 + 0.08),
+          alpha: Math.random() * 0.65 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          isSnow,
+        });
+      }
+
+      function renderLoop(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle Diagonal Chandelier Light Rays
+        ctx.save();
+        const rayGrad = ctx.createLinearGradient(width * 0.5, 0, width * 0.2, height * 0.85);
+        rayGrad.addColorStop(0, 'rgba(255, 224, 130, 0.07)');
+        rayGrad.addColorStop(1, 'rgba(255, 224, 130, 0)');
+        ctx.fillStyle = rayGrad;
+        ctx.beginPath();
+        ctx.moveTo(width * 0.35, 0);
+        ctx.lineTo(width * 0.65, 0);
+        ctx.lineTo(width * 0.9, height);
+        ctx.lineTo(width * 0.1, height);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Update & Draw Golden Dust Motes + Subtle Winter Snow
+        particles.forEach((p) => {
+          p.x += p.vx + Math.sin(time * 0.001 + p.phase) * 0.18;
+          p.y += p.vy;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(time * 0.003 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          if (p.isSnow) {
+            ctx.fillStyle = `rgba(255, 250, 240, ${p.alpha * 0.55 * twinkle})`;
+          } else {
+            ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha * twinkle})`;
+          }
+          ctx.fill();
+        });
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // ---------------------------------------------------------------------------
+    // 4. LIVE ANTIQUE PALACE CLOCK
+    // ---------------------------------------------------------------------------
+    function startLiveClock() {
+      const clockText = document.getElementById('liveClockText');
+      const hourHand = document.getElementById('clockHandHour');
+      const minHand = document.getElementById('clockHandMin');
+
+      function update() {
+        const now = new Date();
+        clockText.textContent = now.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        const mins = now.getMinutes();
+        const hours = now.getHours() % 12;
+        hourHand.style.transform = `translateX(-50%) rotate(${hours * 30 + mins * 0.5}deg)`;
+        minHand.style.transform = `translateX(-50%) rotate(${mins * 6}deg)`;
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ---------------------------------------------------------------------------
+    // 5. NAVIGATION & CURTAIN OPENING SEQUENCE
+    // ---------------------------------------------------------------------------
+    const views = {
+      home: document.getElementById('viewHome'),
+      step1: document.getElementById('viewStep1'),
+      step2: document.getElementById('viewStep2'),
+      step3: document.getElementById('viewStep3'),
+      step4: document.getElementById('viewStep4'),
+      ending: document.getElementById('viewEnding'),
+    };
+
+    function showView(stepKey) {
+      Object.entries(views).forEach(([key, el]) => {
+        if (key === stepKey) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      state.currentStep = stepKey;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openVelvetCurtains() {
+      const overlay = document.getElementById('curtainOverlay');
+      const crest = document.getElementById('curtainCenterCrest');
+      if (overlay.classList.contains('curtains-open')) return;
+
+      audio.playCurtainSwish();
+      if (prefs.musicEnabled) {
+        audio.startWaltz();
+      }
+      updateMusicButtonUI();
+
+      crest.style.opacity = '0';
+      crest.style.pointerEvents = 'none';
+      overlay.classList.add('curtains-open');
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 2500);
+    }
+
+    function updateMusicButtonUI() {
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+      if (prefs.musicEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Music ON';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Music OFF';
+      }
+    }
+
+    // ---------------------------------------------------------------------------
+    // 6. STEP 1 — LAYOUT SELECTION UI SYNC
+    // ---------------------------------------------------------------------------
+    function syncLayoutCardsUI() {
+      document.querySelectorAll('.layout-card').forEach((card) => {
+        const cardLayout = Number(card.dataset.layout);
+        const check = card.querySelector('.layout-check');
+        if (cardLayout === prefs.layout) {
+          card.classList.add('border-gold', 'shadow-[0_0_28px_rgba(212,175,55,0.55)]', 'bg-gold/15');
+          card.classList.remove('border-gold/40', 'bg-royalblack/70');
+          check.classList.add('bg-gold');
+          check.textContent = '✓';
+        } else {
+          card.classList.remove('border-gold', 'shadow-[0_0_28px_rgba(212,175,55,0.55)]', 'bg-gold/15');
+          card.classList.add('border-gold/40', 'bg-royalblack/70');
+          check.classList.remove('bg-gold');
+          check.textContent = '';
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------------------
+    // 7. STEP 2 — WEBRTC CAMERA + ROYAL SIMULATOR FALLBACK + CAPTURE SEQUENCE
+    // ---------------------------------------------------------------------------
+    async function startCameraStream() {
+      stopCameraStream();
+      const video = document.getElementById('cameraVideo');
+      const simCanvas = document.getElementById('simulatorCanvas');
+      const fallbackBanner = document.getElementById('cameraFallbackBanner');
+
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Camera API not supported');
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: state.facingMode,
+            width: { ideal: 1280 },
+            height: { ideal: 960 },
+          },
+          audio: false,
+        });
+        state.mediaStream = stream;
+        state.usingSimulator = false;
+        video.srcObject = stream;
+        video.classList.remove('hidden');
+        simCanvas.classList.add('hidden');
+        fallbackBanner.classList.add('hidden');
+      } catch (err) {
+        // Graceful fallback to animated Royal Palace Portrait Simulator
+        state.usingSimulator = true;
+        video.classList.add('hidden');
+        simCanvas.classList.remove('hidden');
+        fallbackBanner.classList.remove('hidden');
+        startRoyalSimulatorCanvas(simCanvas);
+      }
+    }
+
+    function stopCameraStream() {
+      if (state.mediaStream) {
+        state.mediaStream.getTracks().forEach((t) => t.stop());
+        state.mediaStream = null;
+      }
+      if (state.simulatorAnimId) {
+        cancelAnimationFrame(state.simulatorAnimId);
+        state.simulatorAnimId = null;
+      }
+    }
+
+    // Renders an animated royal ballroom scene with illustrated royal silhouettes if no camera is attached
+    function startRoyalSimulatorCanvas(canvas) {
+      const ctx = canvas.getContext('2d');
+      canvas.width = 800;
+      canvas.height = 600;
+
+      function drawSim(t) {
+        // Warm palace background gradient
+        const bg = ctx.createRadialGradient(400, 240, 40, 400, 300, 460);
+        bg.addColorStop(0, '#5c3824');
+        bg.addColorStop(0.55, '#341c13');
+        bg.addColorStop(1, '#180c08');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 800, 600);
+
+        // Palace Arches
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(40, 35, 720, 530);
+
+        // Chandelier glow
+        const pulse = 0.85 + 0.15 * Math.sin(t * 0.004);
+        const glow = ctx.createRadialGradient(400, 90, 5, 400, 90, 220 * pulse);
+        glow.addColorStop(0, 'rgba(255, 232, 155, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 232, 155, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 800, 400);
+
+        // Gentle breathing motion for royal portrait silhouette
+        const swayX = Math.sin(t * 0.002) * 8;
+        const swayY = Math.cos(t * 0.0025) * 4;
+
+        ctx.save();
+        ctx.translate(400 + swayX, 345 + swayY);
+
+        // Royal Velvet Shoulders / Cape
+        ctx.fillStyle = '#6B1E24';
+        ctx.beginPath();
+        ctx.ellipse(0, 155, 145, 110, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Warm Cream Portrait Bust
+        ctx.fillStyle = '#f2d3b1';
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 58, 74, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle Smile & Eyes
+        ctx.fillStyle = '#3b2416';
+        ctx.beginPath();
+        ctx.arc(-20, -20, 5, 0, Math.PI * 2);
+        ctx.arc(20, -20, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#8b2e35';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 5, 20, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Golden Crown on Head
+        ctx.fillStyle = '#D4AF37';
+        ctx.beginPath();
+        ctx.moveTo(-42, -76);
+        ctx.lineTo(-48, -116);
+        ctx.lineTo(-20, -96);
+        ctx.lineTo(0, -126);
+        ctx.lineTo(20, -96);
+        ctx.lineTo(48, -116);
+        ctx.lineTo(42, -76);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#FFF8E8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Floating sparkles in simulator
+        for (let i = 0; i < 14; i++) {
+          const sx = ((i * 97 + t * 0.03) % 720) + 40;
+          const sy = ((i * 61 + Math.sin(t * 0.002 + i) * 35) % 500) + 50;
+          ctx.fillStyle = 'rgba(255, 230, 140, 0.75)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        state.simulatorAnimId = requestAnimationFrame(drawSim);
+      }
+
+      state.simulatorAnimId = requestAnimationFrame(drawSim);
+    }
+
+    function startTipsRotation() {
+      stopTipsRotation();
+      const tipEl = document.getElementById('royalTipText');
+      let idx = Math.floor(Math.random() * ROYAL_TIPS.length);
+      tipEl.textContent = ROYAL_TIPS[idx];
+
+      state.tipInterval = setInterval(() => {
+        idx = (idx + 1) % ROYAL_TIPS.length;
+        tipEl.textContent = ROYAL_TIPS[idx];
+      }, 3200);
+    }
+
+    function stopTipsRotation() {
+      if (state.tipInterval) {
+        clearInterval(state.tipInterval);
+        state.tipInterval = null;
+      }
+    }
+
+    function captureSingleFrameCanvas() {
+      const out = document.createElement('canvas');
+      out.width = 800;
+      out.height = 600;
+      const ctx = out.getContext('2d');
+
+      if (!state.usingSimulator) {
+        const video = document.getElementById('cameraVideo');
+        const vw = video.videoWidth || 800;
+        const vh = video.videoHeight || 600;
+
+        // Center-crop to 4:3 aspect ratio and mirror horizontally to match preview
+        const targetRatio = 4 / 3;
+        const srcRatio = vw / vh;
+        let sx = 0, sy = 0, sw = vw, sh = vh;
+        if (srcRatio > targetRatio) {
+          sw = vh * targetRatio;
+          sx = (vw - sw) / 2;
+        } else {
+          sh = vw / targetRatio;
+          sy = (vh - sh) / 2;
+        }
+
+        ctx.save();
+        ctx.translate(out.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, sx, sy, sw, sh, 0, 0, out.width, out.height);
+        ctx.restore();
+      } else {
+        const simCanvas = document.getElementById('simulatorCanvas');
+        ctx.drawImage(simCanvas, 0, 0, out.width, out.height);
+      }
+
+      return out;
+    }
+
+    function triggerCameraFlashAndShake() {
+      const flash = document.getElementById('flashOverlay');
+      const cabinet = document.getElementById('cameraCabinet');
+
+      audio.playShutter();
+      flash.style.transition = 'none';
+      flash.style.opacity = '0.96';
+      cabinet.classList.remove('shake-effect');
+      void cabinet.offsetWidth; // trigger reflow
+      cabinet.classList.add('shake-effect');
+
+      requestAnimationFrame(() => {
+        flash.style.transition = 'opacity 0.45s ease-out';
+        flash.style.opacity = '0';
+      });
+    }
+
+    async function runRoyalCaptureSession() {
+      if (state.isCapturing) return;
+      state.isCapturing = true;
+      state.photos = [];
+
+      const totalShots = prefs.layout;
+      const progressText = document.getElementById('photoProgressText');
+      const countdownOverlay = document.getElementById('countdownOverlay');
+      const countdownNumber = document.getElementById('countdownNumber');
+      const thumbsRow = document.getElementById('liveThumbnailsRow');
+      const beginBtn = document.getElementById('beginCaptureBtn');
+
+      thumbsRow.innerHTML = '';
+      beginBtn.disabled = true;
+      beginBtn.classList.add('opacity-50', 'pointer-events-none');
+
+      const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+      for (let shot = 1; shot <= totalShots; shot++) {
+        progressText.textContent = `Photo ${shot} / ${totalShots}`;
+        countdownOverlay.classList.remove('hidden');
+
+        // 3 - 2 - 1 Royal Countdown
+        for (let c = 3; c >= 1; c--) {
+          countdownNumber.textContent = String(c);
+          audio.playClick();
+          await sleep(850);
+        }
+
+        countdownOverlay.classList.add('hidden');
+
+        // Flash + Shutter + Capture
+        triggerCameraFlashAndShake();
+        const frameCanvas = captureSingleFrameCanvas();
+        state.photos.push(frameCanvas);
+
+        // Add live miniature thumbnail
+        const thumb = document.createElement('img');
+        thumb.src = frameCanvas.toDataURL('image/jpeg', 0.8);
+        thumb.className = 'w-14 h-11 object-cover rounded border-2 border-gold shadow-md';
+        thumbsRow.appendChild(thumb);
+
+        // 2-second regal pause before next pose
+        if (shot < totalShots) {
+          await sleep(2000);
+        } else {
+          await sleep(700);
+        }
+      }
+
+      audio.playSparkle();
+      state.isCapturing = false;
+      beginBtn.disabled = false;
+      beginBtn.classList.remove('opacity-50', 'pointer-events-none');
+
+      stopCameraStream();
+      stopTipsRotation();
+
+      // Proceed to Step 3 Strip Customization
+      syncCustomizationControlsUI();
+      renderMasterPhotoStrip();
+      showView('step3');
+    }
+
+    // ---------------------------------------------------------------------------
+    // 8. STEP 3 — HIGH-RESOLUTION ROYAL PHOTO STRIP RENDERER (5 FRAME THEMES)
+    // ---------------------------------------------------------------------------
+    const FRAME_PALETTES = {
+      'royal-gold': {
+        paperTop: '#FFF8E8',
+        paperBottom: '#F3E7CE',
+        outerBorder: '#D4AF37',
+        innerBorder: '#A67C00',
+        accent: '#6B1E24',
+        textPrimary: '#3A2312',
+        textSecondary: '#8A640B',
+        emblem: '👑',
+      },
+      'victorian': {
+        paperTop: '#F8F5EF',
+        paperBottom: '#EAE1D0',
+        outerBorder: '#7A5C38',
+        innerBorder: '#C5A059',
+        accent: '#4A2C2A',
+        textPrimary: '#2B1B12',
+        textSecondary: '#6E4F2C',
+        emblem: '🏰',
+      },
+      'baroque': {
+        paperTop: '#FDF4E7',
+        paperBottom: '#F2DFC4',
+        outerBorder: '#6B1E24',
+        innerBorder: '#D4AF37',
+        accent: '#6B1E24',
+        textPrimary: '#3B0E12',
+        textSecondary: '#A67C00',
+        emblem: '🌹',
+      },
+      'winter-palace': {
+        paperTop: '#F7FAFC',
+        paperBottom: '#E6EEF5',
+        outerBorder: '#B89B3E',
+        innerBorder: '#8FAEC7',
+        accent: '#2C4A63',
+        textPrimary: '#1E3244',
+        textSecondary: '#8C7022',
+        emblem: '❄',
+      },
+      'gear-night': {
+        paperTop: '#F7EFE1',
+        paperBottom: '#E4D3B5',
+        outerBorder: '#9A7018',
+        innerBorder: '#5A3E2B',
+        accent: '#5A3E2B',
+        textPrimary: '#2A1A0E',
+        textSecondary: '#8C620E',
+        emblem: '⚙',
+      },
+    };
+
+    function renderMasterPhotoStrip() {
+      const master = document.getElementById('masterStripCanvas');
+      const preview = document.getElementById('stripPreviewCanvas');
+      const palette = FRAME_PALETTES[prefs.frame] || FRAME_PALETTES['royal-gold'];
+      const isEight = prefs.layout === 8;
+
+      // High-res print-ready dimensions
+      const cols = isEight ? 2 : 1;
+      const rows = 4;
+      const photoW = isEight ? 380 : 520;
+      const photoH = Math.round(photoW * 0.75);
+      const padX = 48;
+      const padTop = 76;
+      const padBottom = 185;
+      const gapX = 28;
+      const gapY = 26;
+
+      const totalW = padX * 2 + cols * photoW + (cols - 1) * gapX;
+      const totalH = padTop + padBottom + rows * photoH + (rows - 1) * gapY;
+
+      master.width = totalW;
+      master.height = totalH;
+      const ctx = master.getContext('2d');
+
+      // 1. Vintage Archival Photo Paper Gradient + Subtle Fiber Grain
+      const paperGrad = ctx.createLinearGradient(0, 0, 0, totalH);
+      paperGrad.addColorStop(0, palette.paperTop);
+      paperGrad.addColorStop(1, palette.paperBottom);
+      ctx.fillStyle = paperGrad;
+      ctx.fillRect(0, 0, totalW, totalH);
+
+      // Subtle paper texture speckles
+      for (let i = 0; i < 1600; i++) {
+        const rx = (i * 73) % totalW;
+        const ry = (i * 137) % totalH;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(90, 62, 43, 0.035)' : 'rgba(255, 255, 255, 0.18)';
+        ctx.fillRect(rx, ry, 2, 2);
+      }
+
+      // 2. Ornate Double Royal Borders
+      ctx.strokeStyle = palette.outerBorder;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, totalW - 28, totalH - 28);
+
+      ctx.strokeStyle = palette.innerBorder;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(24, 24, totalW - 48, totalH - 48);
+
+      // Corner Flourishes
+      ctx.font = '24px serif';
+      ctx.fillStyle = palette.outerBorder;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('⚜', 36, 36);
+      ctx.fillText('⚜', totalW - 36, 36);
+      ctx.fillText('⚜', 36, totalH - 36);
+      ctx.fillText('⚜', totalW - 36, totalH - 36);
+
+      // Header Crest on Strip
+      ctx.font = '600 18px Cinzel, serif';
+      ctx.fillStyle = palette.textSecondary;
+      ctx.fillText(`${palette.emblem}  THE ROYAL PORTRAIT BOOTH  ${palette.emblem}`, totalW / 2, 48);
+
+      // 3. Draw Each Captured Photo Slot with Frame Ornaments
+      const count = prefs.layout;
+      for (let i = 0; i < count; i++) {
+        const col = isEight ? i % 2 : 0;
+        const row = isEight ? Math.floor(i / 2) : i;
+        const x = padX + col * (photoW + gapX);
+        const y = padTop + row * (photoH + gapY);
+
+        // Photo shadow
+        ctx.save();
+        ctx.shadowColor = 'rgba(35, 20, 10, 0.25)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = '#1b110b';
+        ctx.fillRect(x - 4, y - 4, photoW + 8, photoH + 8);
+        ctx.restore();
+
+        // Draw photo with Color or Black & White filter
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, photoW, photoH);
+        ctx.clip();
+
+        if (prefs.tone === 'bw') {
+          ctx.filter = 'grayscale(100%) contrast(1.14) brightness(1.02)';
+        } else {
+          ctx.filter = 'contrast(1.06) saturate(1.08) sepia(0.12)';
+        }
+
+        const photoSource = state.photos[i];
+        if (photoSource) {
+          ctx.drawImage(photoSource, x, y, photoW, photoH);
+        } else {
+          ctx.fillStyle = '#2d1c14';
+          ctx.fillRect(x, y, photoW, photoH);
+        }
+        ctx.restore();
+
+        // Frame-Specific Photo Border Overlay
+        ctx.strokeStyle = palette.outerBorder;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, y, photoW, photoH);
+
+        if (prefs.frame === 'victorian') {
+          // Delicate inner oval vignette border
+          ctx.strokeStyle = 'rgba(197, 160, 89, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(x + photoW / 2, y + photoH / 2, photoW * 0.46, photoH * 0.45, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (prefs.frame === 'winter-palace') {
+          ctx.font = '18px serif';
+          ctx.fillStyle = '#8FAEC7';
+          ctx.fillText('❄', x + 16, y + 18);
+          ctx.fillText('❄', x + photoW - 16, y + photoH - 16);
+        } else if (prefs.frame === 'gear-night') {
+          ctx.font = '16px serif';
+          ctx.fillStyle = '#9A7018';
+          ctx.fillText('⚙', x + 16, y + 18);
+          ctx.fillText('⚙', x + photoW - 16, y + photoH - 16);
+        } else if (prefs.frame === 'baroque') {
+          ctx.font = '16px serif';
+          ctx.fillStyle = '#6B1E24';
+          ctx.fillText('🌹', x + 18, y + 20);
+        }
+      }
+
+      // 4. Bottom Engraving: Event Title, Automatic Today's Date & Custom Signature
+      const footerBaseY = totalH - padBottom + 44;
+
+      // Divider rule
+      ctx.strokeStyle = palette.outerBorder;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX + 20, footerBaseY - 22);
+      ctx.lineTo(totalW - padX - 20, footerBaseY - 22);
+      ctx.stroke();
+
+      // Required Bottom Text: ⚙️ Gear Night 2026 ✨
+      ctx.font = '700 26px Cinzel, serif';
+      ctx.fillStyle = palette.textPrimary;
+      ctx.textAlign = 'center';
+      ctx.fillText('⚙️ Gear Night 2026 ✨', totalW / 2, footerBaseY + 10);
+
+      // Today's Date Automatically
+      const todayFormatted = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+      ctx.font = 'italic 20px "Cormorant Garamond", serif';
+      ctx.fillStyle = palette.textSecondary;
+      ctx.fillText(todayFormatted, totalW / 2, footerBaseY + 42);
+
+      // User's Custom Signature in 'Great Vibes' Calligraphy
+      if (prefs.signature && prefs.signature.trim().length > 0) {
+        ctx.font = '42px "Great Vibes", cursive';
+        ctx.fillStyle = palette.accent;
+        ctx.fillText(prefs.signature.trim(), totalW / 2, footerBaseY + 92);
+      } else {
+        ctx.font = 'italic 16px "Cormorant Garamond", serif';
+        ctx.fillStyle = 'rgba(90, 62, 43, 0.55)';
+        ctx.fillText('— Royal Palace Keepsake —', totalW / 2, footerBaseY + 84);
+      }
+
+      // Copy master high-res strip to visible preview canvas
+      preview.width = totalW;
+      preview.height = totalH;
+      const pCtx = preview.getContext('2d');
+      pCtx.drawImage(master, 0, 0);
+    }
+
+    function syncCustomizationControlsUI() {
+      // Tone buttons
+      document.querySelectorAll('.tone-btn').forEach((btn) => {
+        if (btn.dataset.tone === prefs.tone) {
+          btn.classList.add('border-2', 'border-gold', 'bg-gold/25', 'text-cream');
+          btn.classList.remove('border', 'border-gold/40', 'bg-royalblack/60', 'text-cream/80');
+        } else {
+          btn.classList.remove('border-2', 'border-gold', 'bg-gold/25', 'text-cream');
+          btn.classList.add('border', 'border-gold/40', 'bg-royalblack/60', 'text-cream/80');
+        }
+      });
+
+      // Frame buttons
+      document.querySelectorAll('.frame-btn').forEach((btn) => {
+        if (btn.dataset.frame === prefs.frame) {
+          btn.classList.add('border-2', 'border-gold', 'bg-gold/25', 'text-cream');
+          btn.classList.remove('border', 'border-gold/40', 'bg-royalblack/60', 'text-cream/85');
+        } else {
+          btn.classList.remove('border-2', 'border-gold', 'bg-gold/25', 'text-cream');
+          btn.classList.add('border', 'border-gold/40', 'bg-royalblack/60', 'text-cream/85');
+        }
+      });
+
+      document.getElementById('signatureInput').value = prefs.signature || '';
+    }
+
+    // ---------------------------------------------------------------------------
+    // 9. STEP 4 — PRINT ANIMATION, HIGH-RES PNG EXPORT & CINEMATIC VIDEO EXPORT
+    // ---------------------------------------------------------------------------
+    function triggerPrintWorkflow() {
+      audio.playPaperPrint();
+      const master = document.getElementById('masterStripCanvas');
+      const dataUrl = master.toDataURL('image/png');
+
+      const printerBox = document.getElementById('printerAnimationBox');
+      const printerImg = document.getElementById('printerEjectImg');
+
+      printerImg.src = dataUrl;
+      printerImg.classList.remove('printing-strip-eject');
+      void printerImg.offsetWidth;
+      printerImg.classList.add('printing-strip-eject');
+      printerBox.classList.remove('hidden');
+
+      setTimeout(() => {
+        window.print();
+      }, 3100);
+    }
+
+    function downloadHighResPng() {
+      audio.playSparkle();
+      const master = document.getElementById('masterStripCanvas');
+      const link = document.createElement('a');
+      link.download = `Royal_Portrait_GearNight2026_${Date.now()}.png`;
+      link.href = master.toDataURL('image/png', 1.0);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => {
+        showView('ending');
+      }, 900);
+    }
+
+    // Generates a real downloadable cinematic video using Canvas + MediaRecorder
+    async function generateAndDownloadCinematicVideo() {
+      if (state.videoRecording) return;
+      if (typeof MediaRecorder === 'undefined') {
+        downloadHighResPng();
+        return;
+      }
+
+      state.videoRecording = true;
+      audio.playSparkle();
+
+      const statusBox = document.getElementById('videoRenderStatus');
+      const pctText = document.getElementById('videoProgressPct');
+      statusBox.classList.remove('hidden');
+
+      const vCanvas = document.getElementById('videoExportCanvas');
+      const ctx = vCanvas.getContext('2d');
+      const W = vCanvas.width;
+      const H = vCanvas.height;
+      const masterStrip = document.getElementById('masterStripCanvas');
+
+      const stream = vCanvas.captureStream(30);
+      let mimeType = 'video/webm;codecs=vp9';
+      if (!MediaRecorder.isTypeSupported(mimeType)) {
+        mimeType = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '';
+      }
+
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Royal_Ballroom_Film_GearNight2026.webm`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        statusBox.classList.add('hidden');
+        state.videoRecording = false;
+        setTimeout(() => {
+          showView('ending');
+        }, 900);
+      };
+
+      recorder.start();
+
+      // Total cinematic duration: 6.5 seconds @ 30fps = 195 frames
+      const totalFrames = 195;
+      for (let f = 0; f <= totalFrames; f++) {
+        const progress = f / totalFrames;
+        pctText.textContent = `${Math.round(progress * 100)}%`;
+
+        // Rich Walnut & Gold Background
+        const bg = ctx.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, H * 0.7);
+        bg.addColorStop(0, '#4a2d1b');
+        bg.addColorStop(1, '#160b07');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Gold Border
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        if (progress < 0.22) {
+          // Scene 1: Curtains Opening & Title
+          const curtainSlide = (progress / 0.22) * (W / 2);
+          ctx.fillStyle = '#FFF8E8';
+          ctx.font = '700 34px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('👑 THE ROYAL PORTRAIT BOOTH', W / 2, H / 2 - 20);
+          ctx.font = 'italic 26px "Cormorant Garamond", serif';
+          ctx.fillStyle = '#D4AF37';
+          ctx.fillText('Gear Night 2026 • Winter Gala', W / 2, H / 2 + 28);
+
+          // Left & Right Velvet Curtains Parting
+          ctx.fillStyle = '#6B1E24';
+          ctx.fillRect(0, 0, W / 2 - curtainSlide, H);
+          ctx.fillRect(W / 2 + curtainSlide, 0, W / 2 - curtainSlide, H);
+        } else if (progress < 0.62) {
+          // Scene 2: Countdown + Captured Photos Showcase with Flash
+          const sub = (progress - 0.22) / 0.4;
+          const photoIdx = Math.min(
+            state.photos.length - 1,
+            Math.floor(sub * state.photos.length)
+          );
+          const localPhase = (sub * state.photos.length) % 1;
+
+          const img = state.photos[photoIdx];
+          if (img) {
+            const pw = 560;
+            const ph = 420;
+            const px = (W - pw) / 2;
+            const py = (H - ph) / 2;
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(px - 12, py - 12, pw + 24, ph + 24);
+            ctx.drawImage(img, px, py, pw, ph);
+
+            // Flash burst on transition
+            if (localPhase < 0.18) {
+              ctx.fillStyle = `rgba(255, 255, 255, ${1 - localPhase / 0.18})`;
+              ctx.fillRect(0, 0, W, H);
+            }
+          }
+
+          ctx.fillStyle = '#FFF8E8';
+          ctx.font = '600 24px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`PORTRAIT ${photoIdx + 1} OF ${state.photos.length}`, W / 2, 140);
+        } else {
+          // Scene 3: Final Strip Reveal + Golden Sparkles + Fade Out
+          const sub = (progress - 0.62) / 0.38;
+          const scale = Math.min((H * 0.78) / masterStrip.height, (W * 0.78) / masterStrip.width);
+          const sw = masterStrip.width * scale;
+          const sh = masterStrip.height * scale;
+          const slideOffset = Math.max(0, (1 - sub * 2.5) * 140);
+
+          ctx.drawImage(masterStrip, (W - sw) / 2, (H - sh) / 2 + slideOffset, sw, sh);
+
+          // Floating Golden Sparkles
+          for (let s = 0; s < 24; s++) {
+            const sx = ((s * 83 + f * 4) % (W - 80)) + 40;
+            const sy = ((s * 119 + f * 3) % (H - 80)) + 40;
+            ctx.fillStyle = 'rgba(255, 224, 120, 0.85)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Gentle Fade to Royal Black at very end
+          if (sub > 0.82) {
+            const fade = (sub - 0.82) / 0.18;
+            ctx.fillStyle = `rgba(18, 9, 6, ${fade})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        await new Promise((r) => setTimeout(r, 33));
+      }
+
+      recorder.stop();
+    }
+
+    // ---------------------------------------------------------------------------
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // ---------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initPalaceAtmosphere();
+      startLiveClock();
+      syncLayoutCardsUI();
+      updateMusicButtonUI();
+
+      // Opening Curtain Button (or auto-part after 3.2s if untouched)
+      document.getElementById('enterPalaceBtn').addEventListener('click', () => {
+        openVelvetCurtains();
+      });
+
+      // Music Toggle Button
+      document.getElementById('musicToggleBtn').addEventListener('click', () => {
+        prefs.musicEnabled = !prefs.musicEnabled;
+        savePrefs();
+        if (prefs.musicEnabled) {
+          audio.startWaltz();
+        } else {
+          audio.stopWaltz();
+        }
+        updateMusicButtonUI();
+      });
+
+      // Header Home Crest
+      document.getElementById('headerHomeBtn').addEventListener('click', () => {
+        if (state.isCapturing) return;
+        audio.playClick();
+        stopCameraStream();
+        stopTipsRotation();
+        showView('home');
+      });
+
+      // Home -> Step 1
+      document.getElementById('startBoothBtn').addEventListener('click', () => {
+        audio.playSparkle();
+        openVelvetCurtains();
+        syncLayoutCardsUI();
+        showView('step1');
+      });
+
+      // Step 1 Layout Cards
+      document.querySelectorAll('.layout-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          audio.playClick();
+          prefs.layout = Number(card.dataset.layout);
+          savePrefs();
+          syncLayoutCardsUI();
+        });
+      });
+
+      document.getElementById('backToHomeBtn').addEventListener('click', () => {
+        audio.playClick();
+        showView('home');
+      });
+
+      // Step 1 -> Step 2 (Camera)
+      document.getElementById('proceedToCameraBtn').addEventListener('click', async () => {
+        audio.playClick();
+        document.getElementById('photoProgressText').textContent = `Photo 1 / ${prefs.layout}`;
+        document.getElementById('liveThumbnailsRow').innerHTML = '';
+        showView('step2');
+        startTipsRotation();
+        await startCameraStream();
+      });
+
+      // Step 2 Switch Front/Back Camera
+      document.getElementById('switchCameraBtn').addEventListener('click', async () => {
+        if (state.isCapturing) return;
+        audio.playClick();
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        await startCameraStream();
+      });
+
+      // Step 2 Fallback Image Upload
+      document.getElementById('fallbackUploadInput').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        state.photos = [];
+        let loaded = 0;
+        const needed = prefs.layout;
+        for (let i = 0; i < needed; i++) {
+          const file = files[i % files.length];
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 800;
+            c.height = 600;
+            c.getContext('2d').drawImage(img, 0, 0, 800, 600);
+            state.photos[i] = c;
+            loaded++;
+            if (loaded === needed) {
+              stopCameraStream();
+              stopTipsRotation();
+              syncCustomizationControlsUI();
+              renderMasterPhotoStrip();
+              showView('step3');
+            }
+          };
+          img.src = URL.createObjectURL(file);
+        }
+      });
+
+      document.getElementById('backToStep1Btn').addEventListener('click', () => {
+        if (state.isCapturing) return;
+        audio.playClick();
+        stopCameraStream();
+        stopTipsRotation();
+        showView('step1');
+      });
+
+      document.getElementById('beginCaptureBtn').addEventListener('click', () => {
+        runRoyalCaptureSession();
+      });
+
+      // Step 3 Tone Toggle (Color vs B&W)
+      document.querySelectorAll('.tone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio.playClick();
+          prefs.tone = btn.dataset.tone;
+          savePrefs();
+          syncCustomizationControlsUI();
+          renderMasterPhotoStrip();
+        });
+      });
+
+      // Step 3 Frame Selection
+      document.querySelectorAll('.frame-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio.playClick();
+          prefs.frame = btn.dataset.frame;
+          savePrefs();
+          syncCustomizationControlsUI();
+          renderMasterPhotoStrip();
+        });
+      });
+
+      // Step 3 Custom Signature Input
+      document.getElementById('signatureInput').addEventListener('input', (e) => {
+        prefs.signature = e.target.value;
+        savePrefs();
+        renderMasterPhotoStrip();
+      });
+
+      document.getElementById('retakeFromStep3Btn').addEventListener('click', async () => {
+        audio.playClick();
+        document.getElementById('photoProgressText').textContent = `Photo 1 / ${prefs.layout}`;
+        document.getElementById('liveThumbnailsRow').innerHTML = '';
+        showView('step2');
+        startTipsRotation();
+        await startCameraStream();
+      });
+
+      // Step 3 -> Step 4 Final Result
+      document.getElementById('finalizePortraitBtn').addEventListener('click', () => {
+        audio.playSparkle();
+        renderMasterPhotoStrip();
+        const master = document.getElementById('masterStripCanvas');
+        document.getElementById('finalResultImage').src = master.toDataURL('image/png', 1.0);
+        document.getElementById('printerAnimationBox').classList.add('hidden');
+        showView('step4');
+      });
+
+      // Step 4 Action Buttons
+      document.getElementById('printPhotoBtn').addEventListener('click', triggerPrintWorkflow);
+      document.getElementById('downloadPngBtn').addEventListener('click', downloadHighResPng);
+      document.getElementById('downloadVideoBtn').addEventListener('click', generateAndDownloadCinematicVideo);
+
+      document.getElementById('retakeFinalBtn').addEventListener('click', async () => {
+        audio.playClick();
+        document.getElementById('photoProgressText').textContent = `Photo 1 / ${prefs.layout}`;
+        document.getElementById('liveThumbnailsRow').innerHTML = '';
+        showView('step2');
+        startTipsRotation();
+        await startCameraStream();
+      });
+
+      document.getElementById('startAgainBtn').addEventListener('click', () => {
+        audio.playClick();
+        showView('home');
+      });
+
+      // Ending Screen Buttons
+      document.getElementById('backToResultBtn').addEventListener('click', () => {
+        audio.playClick();
+        showView('step4');
+      });
+
+      document.getElementById('takeAnotherPortraitBtn').addEventListener('click', () => {
+        audio.playSparkle();
+        showView('step1');
+      });
+    });
+  </script>
+</body>
+</html>
